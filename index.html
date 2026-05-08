@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEXSTREAM | O Futuro do Entretenimento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #9d50bb;
+            --dark: #050505;
+            --card-bg: #111111;
+            --text: #ffffff;
+            --gray: #a0a0a0;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animações de Entrada */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1593784991095-a205069470b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: var(--gray);
+            margin-bottom: 35px;
+        }
+
+        .btn-main {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(157, 80, 187, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 60px 5%;
+            background: #0a0a0a;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sobre o IPTV */
+        .about {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-content { flex: 1; }
+        .about-image { flex: 1; }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(157, 80, 187, 0.2);
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Planos */
+        .pricing {
+            padding: 100px 5%;
+            background-color: #0a0a0a;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 50px;
+        }
+
+        .plan-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 25px;
+            border: 1px solid #222;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--secondary);
+            background: linear-gradient(180deg, #111 0%, #1a0a25 100%);
+        }
+
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .plan-card .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .plan-card .price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .plan-card ul li {
+            margin-bottom: 12px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-card ul li i {
+            color: var(--primary);
+        }
+
+        .btn-plan {
+            display: block;
+            padding: 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .plan-card:hover .btn-plan {
+            background: var(--primary);
+            color: black;
+        }
+
+        /* WhatsApp Floating */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        footer {
+            padding: 50px 5%;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about { flex-direction: column; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">VORTEXSTREAM</div>
+        <nav class="nav-links">
+            <a href="#home">Início</a>
+            <a href="#sobre">Como Funciona</a>
+            <a href="#planos">Planos</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1 class="reveal">O Universo na sua <br><span>Smart TV</span></h1>
+        <p class="reveal">A maior grade de canais do Brasil, com filmes que acabaram de sair do cinema. Estabilidade total e suporte 24h.</p>
+        <a href="https://wa.me/message/5CUEU4VON3V6C1" class="btn-main reveal">
+            <i class="fa-solid fa-play"></i> PEDIR TESTE GRÁTIS DE 6 HORAS
+        </a>
+    </section>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h2>+3.000</h2>
+            <p>Canais ao Vivo</p>
+        </div>
+        <div class="stat-item">
+            <h2>+15.000</h2>
+            <p>Filmes</p>
+        </div>
+        <div class="stat-item">
+            <h2>+5.000</h2>
+            <p>Séries</p>
+        </div>
+        <div class="stat-item">
+            <h2>4K / HD FHD SD</h2>
+            <p>Qualidade de Imagem</p>
+        </div>
+    </div>
+
+    <section class="about" id="sobre">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Entretenimento">
+        </div>
+        <div class="about-content">
+            <h2>O que é o IPTV?</h2>
+            <p>O <strong>IPTV (Internet Protocol Television)</strong> é a tecnologia moderna que envia o sinal de TV através da sua conexão de internet, eliminando a necessidade de cabos e antenas que falham com a chuva.</p>
+            <p>Com o <strong>VORTEXSTREAM</strong>, você tem acesso a canais de esportes premium, Premiere, canais infantis, adultos (opcional com senha) e um catálogo On Demand completo, com todos os lançamentos das principais plataformas de streaming (Netflix, Disney+, HBO, etc) em um só lugar.</p>
+        </div>
+    </section>
+
+    <section class="pricing" id="planos">
+        <h2 class="section-title">Nossos Planos</h2>
+        <div class="plan-container">
+            
+            <div class="plan-card">
+                <h3>Plano Mensal</h3>
+                <div class="price">R$ 26<span>/mês</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Canais em 4K</li>
+                    <li><i class="fa-solid fa-check"></i> Canais SD/HD/FHD/4K</li>
+                    <li><i class="fa-solid fa-check"></i> Filmes e Séries</li>
+                    <li><i class="fa-solid fa-check"></i> Suporte Premium</li>
+                </ul>
+                <a href="https://wa.me/message/5CUEU4VON3V6C1?text=Quero+o+plano+Mensal" class="btn-plan">Assinar Agora</a>
+            </div>
+
+            <div class="plan-card">
+                <h3>Trimestral</h3>
+                <div class="price">R$ 60<span>/3 meses</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Canais em 4k</li>
+                    <li><i class="fa-solid fa-check"></i> Canais SD/HD/FHD</li>
+                    <li><i class="fa-solid fa-check"></i> Filmes e Séries</li>
+                    <li><i class="fa-solid fa-check"></i> Desconto Especial</li>
+                </ul>
+                <a href="https://wa.me/message/5CUEU4VON3V6C1?text=Quero+o+plano+Trimestral" class="btn-plan">Assinar Agora</a>
+            </div>
+
+            <div class="plan-card featured">
+                <h3>Semestral</h3>
+                <div class="price">R$ 95<span>/6 meses</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Canais em 4K</li>
+                    <li><i class="fa-solid fa-check"></i> Canais SD/HD/FHD/4K</li>
+                    <li><i class="fa-solid fa-check"></i> Filmes e Séries</li>
+                    <li><i class="fa-solid fa-check"></i> O Mais Vendido</li>
+                </ul>
+                <a href="https://wa.me/message/5CUEU4VON3V6C1?text=Quero+o+plano+Semestral" class="btn-plan" style="background: var(--primary); color: black;">Assinar Agora</a>
+            </div>
+
+            <div class="plan-card">
+                <h3>Anual</h3>
+                <div class="price">R$ 180<span>/ano</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Canais em 4k</li>
+                    <li><i class="fa-solid fa-check"></i> Canais SD/HD/FHD/4K</li>
+                    <li><i class="fa-solid fa-check"></i> Filmes e Séries</li>
+                    <li><i class="fa-solid fa-check"></i> Melhor Custo-Benefício</li>
+                </ul>
+                <a href="https://wa.me/message/5CUEU4VON3V6C1?text=Quero+o+plano+Anual" class="btn-plan">Assinar Agora</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">VORTEXSTREAM</div>
+        <p style="margin: 20px 0;">O melhor serviço de transmissão digital do Brasil.</p>
+        <p>&copy; 2026 VortexStream. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/message/5CUEU4VON3V6C1" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
